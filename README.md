@@ -14,14 +14,18 @@ This repository is public: it holds tools and notes only. Game files, extracted 
 
 | Piece | State |
 |---|---|
-| Install surveyed | Diablo IV 3.3.0.74415, Battle.net CASC, 161 GB ([docs/INSTALL.md](docs/INSTALL.md)) |
+| Install surveyed | Diablo IV 3.3.0.74415, Battle.net CASC, 161 GB, 2,737,924 files ([docs/INSTALL.md](docs/INSTALL.md)) |
+| Classes found | Barbarian, Druid, Necromancer, Paladin, Rogue, Sorcerer, Spiritborn, Warlock |
 | Extractor | `rustydemon-cli`, built from source by `tools/build_rustydemon_cli.sh` |
-| Skill data (`.pow`) | Not extracted yet |
-| Data tables, models | Not started |
+| Skill data (`.pow`) | Script formulas for all 10,309 powers (50,655 formulas) with `tools/d4_pow.py` |
+| Classes, skill kits, skill trees, balance tables | Exported; SNO structures not decoded yet |
+| Models | Not started |
 
 ## Plan
 
-1. Extract the skill (`.pow`) and class data with `rustydemon-cli`, into a local folder outside git.
+1. Extract the skill (`.pow`) and class data with `rustydemon-cli`, into a local folder outside git. Done for
+   PlayerClass, SkillKit, GenericSkillTree, GameBalance and Power; `tools/d4_pow.py` exports every power's
+   formulas to JSON and CSV.
 2. Decode the SNO formats. Diablo IV uses the same SNO and CoreTOC asset system as Diablo III, so the Diablo III
    research (CASC, SNO catalogues, CoreTOC) carries over.
 3. Build per-class skill sheets in the same shape as Iblis-Immortal's, so the three games' classes can be compared.
