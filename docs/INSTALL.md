@@ -75,3 +75,19 @@ the repository's code. Checked on 3.3.0.74415: every PlayerClass (9), SkillKit (
 tree (270 nodes with positions and rewards, 264 connections). The type hashes in the definitions match the
 descriptors in `Diablo IV.exe` (QuestDefinition 1053929211), so a new patch can be checked against the exe before
 the fork catches up.
+
+## World layout (checked on Kehj)
+
+Exported and decoded whole: World 882, Scene 4,044, LevelArea 2,732, Subzone 730, Zone 13, Territory 102,
+QuestChain 94, Quest 3,751, Encounter 1,161 (no failures). MarkerSet is large (69,437); exported so far are the
+9,220 `Sanctuary_Eastern_Continent*` sets and the 3,373 `*Kehj*` sets.
+
+- `World/Sanctuary_Eastern_Continent` is the open world: 1,220 scene chunks on a 96-unit grid, each with its
+  scene, world position, level area and subzones, plus 90 territory boundaries.
+- A Scene gives its bounds, its appearance (the geometry, an art asset) and its layers, each a MarkerSet
+  (`Merged`, `Game`, `Props`, `Lighting`, `Terrain`, `Road`, `VFX`, ...).
+- A MarkerSet lists placements: actor (or effect, light, sound, nested marker set), position, rotation, scale.
+
+Kehj is 199 chunks (Ridge, High Desert, Low Desert, Caldeum, Oasis, Gea Kul, ...): 79,136 placements, of which
+32,582 are nested marker sets (prefabs) not yet expanded, because most prefab sets aren't named after the zone
+and haven't been exported. Instance groups (`ptInstanceGroups`) point into payload files, not exported either.
