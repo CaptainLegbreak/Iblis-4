@@ -55,3 +55,23 @@ Powers' script formulas:
 ```
 python tools/d4_pow.py /path/to/out/base/meta/Power D4_powers
 ```
+
+## Decoding SNO files
+
+`tools/d4_sno.py` reads any SNO meta file into JSON, field by field. It needs the type definitions from
+[DiabloTools/d4data](https://github.com/DiabloTools/d4data) (MIT; the fork of blizzhackers/d4data that is still
+rebuilt each patch: commit 8c3caff of 2026-12-01 is 3.3.0.74415, this install's build) and `base/CoreTOC.dat`
+(exported with `rustydemon-cli export -p base/CoreTOC.dat`), which names every SNO reference.
+
+```
+git clone --depth 1 --filter=blob:none --sparse https://github.com/DiabloTools/d4data.git
+git -C d4data sparse-checkout set --no-cone /definitions.json /attributeList.json /json/snoGroups.json /json/snoFileInfo.json
+python tools/d4_sno.py --defs d4data --toc out/base/CoreTOC.dat -o json out/base/meta/Quest
+```
+
+The tool is a Python port of the reader in d4data's `parse.js`; it uses the definitions as data and runs none of
+the repository's code. Checked on 3.3.0.74415: every PlayerClass (9), SkillKit (22), GenericSkillTree (14), Quest
+(942, 5,265 phases) and GameBalance (222) file parses. The Warlock skill kit gives 28 active skills and the whole
+tree (270 nodes with positions and rewards, 264 connections). The type hashes in the definitions match the
+descriptors in `Diablo IV.exe` (QuestDefinition 1053929211), so a new patch can be checked against the exe before
+the fork catches up.
